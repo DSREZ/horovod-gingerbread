@@ -1,0 +1,113 @@
+/* The baked surface, piped icing and the playable sectors share one 640-unit master. */
+.wreath-stage { align-self:center; align-content:center; position:relative; }
+.wreath-stage::before { content:none; }
+#instrument-wreath {
+  display:block;
+  aspect-ratio:1;
+  overflow:visible;
+  filter:drop-shadow(1px 3px 1px rgb(59 26 21 / .38)) drop-shadow(5px 8px 6px rgb(64 29 19 / .24));
+}
+#instrument-wreath .wr-number {
+  font:650 14px/1 Manrope, Arial, sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.2px;
+  fill:#fff1cb; paint-order:stroke; stroke:#754526; stroke-width:2.4px; stroke-linejoin:round;
+}
+#instrument-wreath .wr-socket { fill:#ab6e3d; stroke:#6b3d25; stroke-width:1.6; stroke-linecap:round; }
+#instrument-wreath .wr-pick { fill:none; stroke:#fff1ca; stroke-width:2.2; stroke-linecap:round; }
+#instrument-wreath .wr-step[data-selected] .wr-pick { opacity:1; }
+#instrument-wreath .wr-step:focus-visible .wr-pick { stroke:#fff8d5; stroke-width:3.7; }
+#instrument-wreath .wr-step[data-event=answer] .wr-socket { opacity:0; }
+#instrument-wreath .wr-step[data-event=answer] .wr-answer { stroke:#ffe4ac; stroke-width:2.8; }
+#instrument-wreath .wr-runner { opacity:.88; }
+#instrument-wreath[data-playing-step="-1"] .wr-runner { visibility:hidden; }
+#instrument-wreath #beat {
+  fill:#fff3d2; paint-order:stroke; stroke:#80512f; stroke-width:2.4px; stroke-linejoin:round;
+  font:630 46px/1 Manrope,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-3px;
+}
+#instrument-wreath .wr-total { fill:#ffedc3; paint-order:stroke; stroke:#7b4528; stroke-width:1.7px; font:600 21px/1 Manrope, Arial, sans-serif; letter-spacing:-1px; }
+#instrument-wreath .wr-unit { fill:#fff1c9; paint-order:stroke; stroke:#724329; stroke-width:1.8px; font:700 14px/1 Manrope, Arial, sans-serif; letter-spacing:.25px; }
+
+.voice-legend {
+  --gap:clamp(4px,.45vw,7px);
+  z-index:1;
+  position:relative;
+  justify-self:center;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--gap);
+  width:min(96%,clamp(296px,28vw,405px));
+  margin-top:clamp(-27px,-2vw,-12px);
+  padding:4px 0 0;
+}
+.voice-cord { position:absolute; top:-2px; left:0; width:100%; height:16px; pointer-events:none; }
+.voice-legend button {
+  --tilt:-2deg;
+  position:relative;
+  display:grid;
+  align-content:center;
+  min-height:clamp(49px,4.4vw,62px);
+  padding:0;
+  border:0;
+  color:#45281f;
+  background:transparent;
+  font:780 clamp(13px,1.15vw,17px)/1.12 Manrope,Arial,sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.voice-legend button[data-ring-voice=bass] { --tilt:1.5deg; }
+.voice-legend button[data-ring-voice=kick] { --tilt:2.5deg; }
+.voice-legend button::before {
+  content:""; position:absolute; z-index:1; left:48%; top:0;
+  width:4px; height:12px; border:1px solid #84542f; border-bottom:2px solid #754a2b;
+  border-radius:45%; background:#dcc89c; transform:rotate(-9deg); pointer-events:none;
+}
+.sweet-tag {
+  position:relative; width:100%; display:flex; align-items:center; justify-content:center;
+  gap:3px; min-height:clamp(42px,3.7vw,51px); padding:0 6px 1px;
+  transform:rotate(var(--tilt)); transform-origin:50% 12%;
+  filter:drop-shadow(1px 2px 1px rgb(66 35 21 / .32));
+  transition:transform .12s ease-out;
+}
+.voice-tag { position:absolute; inset:0; width:100%; height:100%; z-index:-1; overflow:visible; }
+.voice-icing.icing-bell { fill:#f5d7bf; }
+.voice-icing.icing-bass { fill:#e2e5bc; }
+.voice-icing.icing-kick { fill:#f3dfae; }
+.voice-sweet { flex:none; width:clamp(24px,2.3vw,34px); height:clamp(24px,2.3vw,34px); }
+.sweet-name { position:relative; top:1px; }
+.sweet-check { position:absolute; right:5.6%; top:2%; width:13px; height:13px; visibility:hidden; }
+.voice-legend button[aria-pressed=true] .sweet-check { visibility:visible; }
+.voice-legend button[aria-pressed=true] .sweet-tag { transform:rotate(0deg) translateY(2px); }
+.voice-legend button:focus-visible { outline:2px solid #284c35; outline-offset:1px; border-radius:9px; }
+.voice-legend button:focus-visible .sweet-tag { transform:rotate(0deg); }
+@media (hover:hover) {
+  #instrument-wreath .wr-step:hover .wr-pick { opacity:.9; }
+  .voice-legend button:hover .sweet-tag { transform:rotate(0) translateY(-1px); }
+}
+@media (prefers-reduced-motion:reduce) { .sweet-tag { transition:none; } }
+@media (max-width:680px) {
+  .wreath-stage { width:100%; }
+  .voice-legend { margin-top:-13px; width:min(99%,332px); }
+  .voice-legend button { min-height:48px; }
+}
+/* The same illustration travels from glass to hand to bass. Each phase owns it once. */
+#instrument-wreath .wr-gold-orb { visibility:hidden; pointer-events:none; }
+#instrument-wreath .wr-step[data-armed] .wr-gold-orb,
+#instrument-wreath .wr-step[data-landed-orb] .wr-gold-orb,
+#horovod[data-orb-arrival] .wr-bass[data-event=answer] .wr-gold-orb { visibility:visible; }
+#instrument-wreath .wr-step[data-armed] .wr-bauble,
+#instrument-wreath .wr-step[data-armed] .wr-tie,
+#instrument-wreath .wr-step[data-landed-orb] .wr-bauble,
+#instrument-wreath .wr-bass[data-event=answer] .wr-bauble { opacity:0; }
+#instrument-wreath .wr-step[data-filched] :is(.wr-gold-orb,.wr-bauble,.wr-tie) { visibility:hidden; }
+#instrument-wreath .wr-step[data-filched] .wr-hole { opacity:1; }
+.wr-gold-orb, .stolen-orb, #horovod[data-theft] #hand-bauble { filter:hue-rotate(var(--ornament-hue,0deg)); }
+#instrument-wreath .wr-step[data-landed-orb] .wr-socket { opacity:0; }
+
+/* A chevron marks this subdivision even on a monochrome screen. */
+#instrument-wreath .wr-current { visibility:hidden; fill:#fff1be; stroke:#50332c; stroke-width:1.8; pointer-events:none; }
+#instrument-wreath [data-current] .wr-current { visibility:visible; }
+#horovod #instrument-wreath [role=button]:focus-visible { outline:none; }
+#instrument-wreath .wr-step:focus-visible .wr-pick { stroke:#fff6d9; stroke-width:3.4; filter:drop-shadow(0 0 1.3px #30251c); }

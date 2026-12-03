@@ -1,0 +1,22 @@
+#instrument-wreath .toy-reel {
+  transform:rotate(var(--reel-angle,0deg));
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@media (prefers-reduced-motion:reduce) {
+  #instrument-wreath .toy-reel { transform:none; }
+}
+
+#instrument-wreath .wr-transfer-number {
+  display:none;
+  pointer-events:none;
+  fill:#fff3cf;
+  paint-order:stroke;
+  stroke:#663b28;
+  stroke-width:3.2px;
+  stroke-linejoin:round;
+  font:750 15px Manrope,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#instrument-wreath :is([data-armed],[data-response-slot],[data-landed-orb]) > .wr-transfer-number { display:block; }
+#instrument-wreath [data-response-slot] .wr-socket { stroke:#345739; stroke-width:2.5; }

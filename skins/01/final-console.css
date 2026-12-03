@@ -1,0 +1,217 @@
+/* Tabletop music box. The playing and mixing rows share one right-hand channel strip. */
+.biscuit-console {
+  --ink: #422b29;
+  --case-radius: 3.7cqw;
+  --paper: #f1dcb4;
+  --key-cap: #fae4bb;
+  color: var(--ink);
+  filter: drop-shadow(0 .65cqw .35cqw #3d182b5c);
+}
+.console-case {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--case-radius) var(--case-radius) 3.1cqw 3.1cqw;
+  border: .2cqw solid #653831;
+  background: linear-gradient(180deg,#bd7458 0%,#965749 4%,#723d3a 91%,#502730 97%,#89473b 100%);
+  box-shadow: inset 0 .22cqw .05cqw #edbd86, inset 0 -.35cqw .05cqw #673539, 0 .45cqw 0 #60382c;
+}
+.console-case::before {
+  content: "";
+  position: absolute;
+  inset: 1.2cqw 2.45cqw 2.15cqw;
+  border-radius: 2.25cqw;
+  border: .25cqw solid #8f614b;
+  background:
+    linear-gradient(145deg,#fff4cb66,transparent 36%,#e2c39466),
+    url(./icing-grain.svg) 0 0/86px, #eddbb5;
+  box-shadow: inset 0 .24cqw .08cqw #fff1d4, inset 0 -.28cqw .1cqw #c3a781, 0 0 0 .16cqw #f2c592;
+}
+.console-case::after {
+  content: "";
+  position: absolute;
+  bottom: .75cqw;
+  left: 8%;
+  right: 8%;
+  mask-image: linear-gradient(90deg,black 36%,transparent 36% 64%,black 64%);
+  height: .3cqw;
+  border-block: 1px solid #e2a374;
+}
+.case-engraving { position:absolute; left:38%; width:24%; height:2.1cqw; bottom:0; color:#ecc18c; }
+.console-cheek {
+  position: absolute;
+  width: 1.3cqw;
+  top: 4.7cqw;
+  bottom: 5.3cqw;
+  background: linear-gradient(90deg,#82503b,#d99460 42%,#a65c40);
+  box-shadow: 0 0 0 1px #814934;
+  border-radius: 1cqw;
+}
+.console-cheek.left { left: .45cqw; }
+.console-cheek.right { right: .45cqw; }
+.console-pin {
+  position: absolute;
+  width: .88cqw; aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg,#f0ce91 0 37%,#805a43 42% 54%,#b7986b 60%);
+  box-shadow: 0 0 0 1px #784b3d;
+}
+.console-pin.nw,.console-pin.sw { left: 1.6cqw; }
+.console-pin.ne,.console-pin.se { right: 1.6cqw; }
+.console-pin.nw,.console-pin.ne { top: 2.25cqw; }
+.console-pin.sw,.console-pin.se { bottom: 2.15cqw; }
+
+.biscuit-console .hv-desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.35fr);
+  grid-template-rows: minmax(0,1.12fr) minmax(0,1fr);
+  column-gap: 2.5cqw;
+  row-gap: 2.1cqw;
+  width: 100%;
+  aspect-ratio: 1.87;
+  color: var(--ink);
+  padding: 3.9cqw 5.2cqw 5.4cqw;
+}
+.biscuit-console .hv-pad-rail {
+  grid-column: 1; grid-row: 1;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-rows: repeat(2,minmax(0,1fr));
+  gap: 1.05cqw; padding: 1.1cqw 1.15cqw 1.45cqw;
+  border: .17cqw solid #563d33;
+  border-radius: 1.8cqw;
+  background: #573f36;
+  box-shadow: inset 0 .35cqw .55cqw #4c352d, 0 .19cqw 0 #fff1cc;
+}
+.biscuit-console .hv-keyway {
+  min-height: 0; height: auto; padding: 0;
+  border-radius: .91cqw;
+  background: #583d31; box-shadow: none;
+}
+.biscuit-console .hv-pad {
+  display: grid; align-items: center; justify-items:start;
+  padding: 0 1.05cqw; overflow: hidden;
+  color: #fff2d3;
+  border: .13cqw solid #663f38; border-radius: 1.05cqw 1.05cqw .8cqw .8cqw;
+  background: linear-gradient(155deg,#ffd3aa2c,transparent 56%), var(--key-cap);
+  box-shadow: inset 0 .24cqw .03cqw #ffe4c286, inset 0 -.22cqw .08cqw #482b2938,
+    0 .37cqw .01cqw var(--underside), 0 .5cqw .14cqw #3b2924;
+}
+.biscuit-console .hv-keyway:nth-child(-n+4) { --key-cap:#a94445; --underside:#723032; }
+.biscuit-console .hv-keyway:nth-child(n+5) { --key-cap:#416954; --underside:#2a493e; }
+.biscuit-console .hv-keyway .hv-pad::after { display:none; }
+.biscuit-console .hv-keyway:first-child .hv-pad::after,.biscuit-console .hv-keyway:last-child .hv-pad::after {
+  content:""; display:block; bottom:1.4cqw; right:1.15cqw; left:auto; width:.65cqw; height:.65cqw;
+  border-radius:50%; background:#f2d5a4; box-shadow:0 .16cqw .08cqw #402e29;
+}
+.biscuit-console .pad-pitch {
+  align-self: end;
+  margin-bottom: 1.2cqw;
+  font: 800 clamp(14px,3cqw,28px)/1 Manrope,Arial,sans-serif;
+  letter-spacing: -.055em;
+}
+.biscuit-console .pad-shortcut {
+  position:absolute; right:1.1cqw; top:1.1cqw;
+  font: 680 clamp(9px,1.45cqw,14px)/1 Manrope,Arial,sans-serif;
+  opacity:.8;
+}
+.biscuit-console .hv-pad[aria-pressed=true], .biscuit-console .hv-pad:active {
+  transform:translateY(.34cqw);
+  background:#ffdc83; color:#52362a;
+  box-shadow:inset 0 .15cqw .25cqw #b48959, 0 .1cqw 0 #977548;
+}
+.biscuit-console .hv-pad:focus-visible, .biscuit-console .hv-slide input:focus-visible {
+  outline:2px solid #233f37; outline-offset:2px;
+}
+.biscuit-console .level-and-trigger {
+  position: relative; align-self:center; justify-self:center;
+  grid-column:2; grid-row:1; width:min(100%,21.5cqw); aspect-ratio:1;
+  color:var(--ink);
+}
+.biscuit-console .vu-scale-labels { font:700 8px Manrope,sans-serif; }
+.biscuit-console .output-arc { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.biscuit-console #needle { --needle-span:150; transform-box:view-box; transform-origin:75px 75px; will-change:transform; }
+.biscuit-console .level-label {
+  position:absolute; top:19%; width:100%; text-align:center; color:#704a36;
+  font:720 clamp(9px,1.7cqw,14px)/1 Manrope,sans-serif;
+}
+#horovod .biscuit-console .hv-steal {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.2cqw; padding:0 0 .15cqw; position:absolute; isolation:isolate;
+  width:68%; height:68%; min-height:0; top:31%; left:16%;
+  font:800 clamp(11px,1.95cqw,17px)/1 Manrope,sans-serif !important;
+  color:#742f30;
+  border:.16cqw solid #925146; border-radius:50%;
+  background:#f8debb url(./peppermint-bezel.svg) center/100% 100% no-repeat;
+  box-shadow:0 .23cqw 0 #ac6652,0 .5cqw .3cqw #82584680;
+}
+#horovod .biscuit-console .hv-steal::before {
+  content:""; position:absolute; inset:12%; z-index:-1; border-radius:inherit;
+  background:linear-gradient(160deg,#fff3d2,#f2cfa6);
+  box-shadow:0 0 0 1px #e5b885;
+}
+.biscuit-console .steal-mark { width:42%; height:33%; color:#8a4336; }
+#horovod .biscuit-console .hv-steal[aria-pressed=true] { transform:translateY(.2cqw); box-shadow:0 .15cqw 0 #985544; }
+#horovod .biscuit-console .hv-steal[aria-pressed=true]::before { background:#f1b99f; }
+#horovod .biscuit-console .hv-steal:disabled { opacity:.6; cursor:default; }
+
+.biscuit-console .hv-fittings {
+  grid-column:1/-1; grid-row:2; display:grid;
+  grid-template-columns:subgrid;
+  align-items:center;
+  margin:0; padding:.8cqw 0 0; border-top:1px solid #b69b74;
+  box-shadow:inset 0 .18cqw 0 #fff2d0;
+}
+.biscuit-console .rotary-bank { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; }
+.biscuit-console .hv-rotary { align-self:start; align-content:start; justify-items:center; gap:.35cqw; }
+.biscuit-console .knob-legend { display:grid; justify-items:center; gap:.35cqw; }
+.biscuit-console .hv-rotary label,.biscuit-console .hv-slide label { color:#4c362d; font:800 clamp(11px,2cqw,17px)/1.14 Manrope,sans-serif; }
+.biscuit-console .hv-dist label { font-size:clamp(10px,1.78cqw,15px); white-space:nowrap; }
+.biscuit-console .hv-rotary output,.biscuit-console .hv-slide output {
+  color:#604c39; font:650 clamp(10px,1.65cqw,15px)/1.1 Manrope,sans-serif;
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.biscuit-console .hv-dial { width:11.25cqw; color:#7d6349; }
+.biscuit-console .hv-dial-cap {
+  --rib-deep:#6b4b36; --rib:#9b754e; --face:#e5c598; --index:#624932;
+  inset:16%; border:.17cqw solid var(--rib-deep); border-radius:50%;
+  background: repeating-conic-gradient(var(--rib) 0deg 8deg,var(--rib-deep) 9deg 13deg,var(--rib) 15deg);
+  box-shadow:inset 0 .18cqw .1cqw #ffedc99c, 0 .35cqw .13cqw #775d46aa;
+}
+.biscuit-console .hv-dist .hv-dial-cap { --rib-deep:#843e39; --rib:#ad6453; --face:#dc9583; --index:#733633; }
+.biscuit-console .hv-cutoff .hv-dial-cap { --rib-deep:#3f5f52; --rib:#577a63; --face:#9db69a; --index:#254b3d; }
+.biscuit-console .hv-echo .hv-dial-cap { --rib-deep:#415d57; --rib:#587b70; --face:#9ab8ab; --index:#244d43; }
+.biscuit-console .hv-dial-cap::before {
+  inset:10%; border:.13cqw solid var(--rib-deep); border-radius:50%;
+  background:linear-gradient(145deg,#fff9dd61,transparent 60%),var(--face);
+  box-shadow:inset 0 .2cqw .16cqw #fcf3d768;
+}
+.biscuit-console .hv-dial-cap i::after {
+  top:12%; height:36%; width:10%; left:45%; border-radius:.19cqw;
+  box-shadow:none; background:var(--index);
+}
+.biscuit-console .hv-dial:has(input:focus-visible) { outline-color:#2d614a; }
+.biscuit-console .hv-slide {
+  display:grid; align-content:center;
+  align-self:stretch; min-width:0; --fader-grip:4.4cqw;
+}
+.biscuit-console .hv-slide-top { display:grid; justify-content:stretch; gap:.55cqw; text-align:center; }
+.biscuit-console .hv-slide-top label span { color:#956a45; }
+.biscuit-console .hv-slide-channel { height:5.5cqw; }
+.biscuit-console .hv-slide input { position:absolute; min-height:40px; top:50%; transform:translateY(-50%); }
+.biscuit-console .hv-fader-grain { height:.9cqw; border:1px solid #856847; border-radius:.65cqw; background:#755a43; box-shadow:inset 0 .2cqw .18cqw #4b372b,0 .2cqw 0 #fff0c9; }
+.biscuit-console .hv-slide input::-webkit-slider-thumb {
+  width:var(--fader-grip); height:4.2cqw; margin-top:calc((4px - 4.2cqw) / 2);
+  border:.17cqw solid #976849; border-radius:.6cqw;
+  background:linear-gradient(90deg,#cfa66f,#efca93 25% 43%,#91473c 43% 56%,#e5bd82 56% 83%,#c69366);
+  box-shadow:inset 0 .23cqw .13cqw #fce1ab,0 .32cqw .13cqw #74523c;
+}
+.biscuit-console .hv-slide input::-moz-range-thumb { width:var(--fader-grip); height:4.2cqw; border-radius:.6cqw; background:#e1be84; border:1px solid #976849; }
+.biscuit-console .hv-slide-marks { margin-top:-.55cqw; padding-inline:calc(var(--fader-grip)*.45); }
+.biscuit-console .hv-slide-marks i { height:.55cqw; background:#997a56; }
+.biscuit-console .hv-slide-marks i:nth-child(3n+1) { height:.95cqw; background:#795d41; }
+@media (hover:hover) {
+  .biscuit-console .hv-pad:not([aria-pressed=true]):hover { filter:brightness(1.05); }
+  #horovod .biscuit-console .hv-steal:not([disabled]):hover { filter:brightness(1.05); }
+  .biscuit-console .hv-dial:hover .hv-scale { color:#483a2c; }
+}
