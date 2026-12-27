@@ -1,0 +1,6 @@
+await config('kick',[])
+await config('bass',[1])
+await config('bell',[1,7,11])
+await voice('bell')
+await knob('cutoff',.51)
+await knob('echo',.21)

@@ -1,0 +1,10 @@
+#instrument-wreath .toy-reel {
+  transform:rotate(var(--reel-angle,0deg));
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@media (prefers-reduced-motion:reduce) {
+  #instrument-wreath .toy-reel { transform:none; }
+}
+
+#instrument-wreath [data-response-slot] .wr-socket { stroke:#345739; stroke-width:2.5; }

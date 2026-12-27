@@ -1,0 +1,16 @@
+/* The extended sleeve must clear the crop that hides the coat below the console. */
+#horovod .theatre .actor { clip-path:inset(0 -12% var(--coat-crop,39.5%) -32%); }
+#horovod .theatre .actor-rig { filter:none; }
+#horovod .grinch-mouth { transform-origin:81px 118px; transform:scale(var(--smirk,1),1); }
+#horovod .grinch-brows > path:first-child {
+  transform-origin:106px 75px;
+  transform:rotate(var(--arch,0deg));
+}
+#horovod .theatre .grinch-pupils { transform:translate(var(--gaze-x,-5px),var(--gaze-y,0px)); }
+#horovod .stolen-orb { filter:drop-shadow(1px 3px 1.8px #50281578); }
+#horovod .theatre .grinch-scarf { transform-origin:146px 134px; }
+#horovod .crook-grip { transform-origin:0 0; }
+#horovod .actor .grinch-arm { transform-origin:0 0; }
+@media(prefers-reduced-motion:reduce) {
+  #horovod .thread-overlay { display:block; }
+}

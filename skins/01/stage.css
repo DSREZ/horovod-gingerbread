@@ -1,0 +1,69 @@
+html, body { background:#18372d; }
+body { min-width:1160px; }
+#horovod {
+  --thread-hole:#ffda83;
+  --thread-answer:#c3e9a2;
+  min-width:1160px;
+  max-width:1920px;
+  min-height:100vh;
+  padding:clamp(70px,6.35vw,118px) clamp(74px,6.2vw,119px) clamp(55px,4.3vw,82px);
+  color:#fff1d5;
+}
+#horovod::before { content:none; }
+#horovod .instrument-head { z-index:2; align-items:center; flex-wrap:nowrap; padding:0 1.8%; }
+.name-block { flex-direction:row-reverse; gap:clamp(14px,1.3vw,26px); width:auto; }
+.instrument-head .wordmark { width:clamp(230px,22.7vw,420px); filter:drop-shadow(0 3px 0 #172c25); }
+.maker { min-width:0; height:auto; padding:7px 12px 9px; color:#fff0d3; background:#973343; transform:rotate(-3deg); border-radius:2px; box-shadow:2px 3px 0 #112b23; outline:1px dashed #f2be91; outline-offset:-4px; }
+.maker span { font-size:clamp(10px,.72vw,14px); }
+.maker b { font-size:clamp(18px,1.53vw,28px); }
+#horovod .transport { width:auto; gap:clamp(9px,.9vw,17px); }
+#horovod .tempo, #horovod .tempo input { color:#fff2ce; }
+.tempo input { border-bottom-color:#cfb783; }
+.transport button { border:1px solid #6e4131; color:#472c21; border-radius:10px 13px 10px 11px; background:#f5deb8; box-shadow:inset 0 2px 0 #fff2dc,inset 0 -2px 0 #dcb997,0 3px 0 #70422c; }
+.transport .switch-auto { border-color:#394b32; color:#254031; background:#d3deb2; box-shadow:inset 0 2px 0 #f1f1cd,inset 0 -2px 0 #a9c49b,0 3px 0 #40563d; }
+.transport .switch-auto[aria-pressed=true] { color:#fff5d7; background:#506e3d; }
+#horovod[data-playing=true] .switch-play { color:#fff9e9; background:#9b3a35; box-shadow:inset 0 -1px 0 #773229,0 2px 0 #6c422f; }
+#horovod .workbench {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  align-items:center;
+  gap:clamp(8px,1.65vw,30px);
+  max-width:none;
+  min-block-size:min(68vh,49vw);
+  margin:clamp(6px,1.1vh,17px) 0 0;
+}
+#horovod .wreath-stage { padding:0; width:100%; }
+#instrument-wreath { max-height:min(68vh,760px); }
+#horovod .desk { margin:0; }
+#horovod .theatre { aspect-ratio:800/337; width:100%; margin:0 0 -2.4%; position:relative; overflow:hidden; }
+.theatre .actor-rig { left:18.5%; height:188%; bottom:-85%; aspect-ratio:274/357; transform-origin:40% 57%; filter:drop-shadow(1px 2px 0 #48342c8c); }
+.theatre .actor { position:relative; width:100%; height:100%; overflow:visible; }
+.candy-crook { position:absolute; inset:0; overflow:visible; width:100%; height:100%; }
+.theatre .in-hand { left:-24.2%; top:33.3%; width:16.5%; visibility:hidden; }
+#horovod[data-theft=hole] .in-hand { transform:none; filter:none; }
+.grinch-pupils { transform:translate(var(--gaze-x,0px),var(--gaze-y,0px)); }
+.grinch-brows { transform:translateY(var(--brow-y,0px)); transition:transform 80ms ease; }
+.thread-overlay { overflow:visible; }
+.stolen-orb { visibility:hidden; }
+.flying-stitch { stroke-width:2.25px; }
+.hv-console { z-index:1; }
+#horovod :is(button,input,[role=button]):focus-visible { outline:2px solid #ffeaa2; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .grinch-brows { transition:none; } }
+
+/* Let the hook leave the theatre while the actor's coat still disappears behind the case. */
+#horovod .theatre { overflow:visible; }
+.theatre .actor { z-index:2; clip-path:inset(0 -8% var(--coat-crop,45.3%) -8%); }
+.theatre .in-hand { z-index:0; left:-.8%; top:34.1%; }
+.candy-crook { z-index:1; }
+.grinch-arm { transform-origin:105px 138px; }
+.grinch-head { transform-origin:122px 135px; }
+.grinch-scarf { transform-origin:146px 134px; }
+.crook-grip { transform-origin:210px 276px; }
+#horovod[data-theft] .actor-rig { transform:none; }
+#horovod .wreath-stage { z-index:0; }
+#horovod .desk { z-index:2; }
+#horovod .thread-overlay { z-index:1; }
+.flying-stitch { stroke:#e6bd65; opacity:.78; }
+@media (min-width:1600px) and (min-aspect-ratio:17/10) {
+  #horovod { padding-top:clamp(68px,5.1vw,99px); }
+}
