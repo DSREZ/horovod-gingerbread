@@ -190,6 +190,13 @@ async function checkSurface(page, file) {
     const dial = page.locator('#' + id)
     await dial.focus()
     await page.keyboard.press('Home')
+    if (id === 'cutoff') {
+      assert.equal(await dial.inputValue(), '35')
+      for (const [key, value] of [['Up','36'], ['Right','37'], ['Left','36'], ['Down','35'], ['Down','35']]) {
+        await page.keyboard.press('Shift+Arrow' + key)
+        assert.equal(await dial.inputValue(), value, 'Fine frequency adjustment ' + key)
+      }
+    }
     const box = await dial.boundingBox()
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.down()
