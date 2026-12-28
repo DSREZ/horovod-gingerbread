@@ -58,7 +58,10 @@ export function bindConsoleDials(): void {
         const delta = semitones[e.key]
         if (!delta) return  // Home/End use the native hard stops.
         e.preventDefault()
-        setValue(dial.valueAsNumber * 2 ** (delta / (e.shiftKey ? 120 : 12)))
+        const current = dial.valueAsNumber
+        const next = current * 2 ** (delta / (e.shiftKey ? 120 : 12))
+        // At low frequencies a fine step can be less than half a hertz.
+        setValue(current + Math.sign(delta) * Math.max(step, Math.abs(next - current)))
       }, { signal })
     }
     dial.addEventListener('dblclick', e => {
